@@ -960,6 +960,11 @@ def backtest_zones(ticker, df,realistic_fills=True):
         itar_idx              = entry_idx + itar[0] if itar.size > 0 else np.inf
         isl_idx               = entry_idx + isl[0] if isl.size > 0 else np.inf
 
+        if (itar_idx==entry_idx):  # Same candle target trap issue
+            valid_same_candle = (close_px >= tar) if is_demand else (close_px <= tar)
+            if not valid_same_candle:
+                itar_idx = entry_idx + itar[1] if itar.size > 1 else np.inf
+
         if np.isinf(itar_idx) and np.isinf(isl_idx):
             exit_idx, exit_price, outcome = len(df)-1, df['Close'].iloc[-1], "No Exit (Open)"
         elif isl_idx <= itar_idx:
