@@ -261,11 +261,10 @@ def build_zone_figure(zone_df: pd.DataFrame, ticker: str, timeframe_label: str,
         line=dict(color="#3399FF", width=1.5), mode="lines"
     )
 
-    fig.add_trace(ema20_trace, row=1, col=1)
-    fig.add_trace(ema50_trace, row=1, col=1)
-
     if has_volume:
         fig.add_trace(candle, row=1, col=1)
+        fig.add_trace(ema20_trace, row=1, col=1)
+        fig.add_trace(ema50_trace, row=1, col=1)
         vol_colors = ["rgba(22,163,74,0.55)" if c >= o else "rgba(229,72,77,0.55)"
                       for o, c in zip(zone_df["Open"], zone_df["Close"])]
         fig.add_trace(go.Bar(x=zone_df.index, y=zone_df["Volume"], marker_color=vol_colors,
@@ -273,6 +272,8 @@ def build_zone_figure(zone_df: pd.DataFrame, ticker: str, timeframe_label: str,
         fig.update_yaxes(title_text="VOL", row=2, col=1, title_font=dict(size=10, color=p["text_muted"]))
     else:
         fig.add_trace(candle)
+        fig.add_trace(ema20_trace)
+        fig.add_trace(ema50_trace)
 
     for zdate, zone in zones.iterrows():
         is_demand = bool(zone["Is Demand"])
