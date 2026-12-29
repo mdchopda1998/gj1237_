@@ -217,7 +217,7 @@ def filter_trade_log(trade_log: pd.DataFrame, filtered_zone_dates) -> pd.DataFra
 
 def build_zone_figure(zone_df: pd.DataFrame, ticker: str, timeframe_label: str,
                        filtered_zones: pd.DataFrame = None,
-                       trade_score: pd.DataFrame = None, show_volume: bool = True,
+                       trade_score: pd.DataFrame = None, show_volume: bool = False,
                        trim_mode: str = "exit", trade_log: pd.DataFrame = None) -> go.Figure:
     """
     Candlestick + shaded rectangles for whichever zones are in
